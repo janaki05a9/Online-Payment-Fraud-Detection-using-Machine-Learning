@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #667eea, #764ba2); 
+            font-family: 'Roboto', sans-serif; 
+            text-align: center; 
+            height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            margin: 0; 
+            color: #fff;
+        }
+        .result-box {
+            width: 600px; 
+            padding: 40px; 
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(10px);
+            border-radius: 20px; 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3); 
+        }
+        h1 { 
+            color: #fff; 
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        h2 { 
+            color: #fff; 
+            font-size: 1.5em; 
+            margin-bottom: 30px;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 12px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .btn:hover { 
+            background: rgba(255,255,255,0.35); 
+        }
+        .error {
+            margin-bottom: 20px;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-box">
+        <h1>Online Payments Fraud Detection</h1>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if prediction %}
+            <h2>{{ prediction }}</h2>
+        {% endif %}
+
+        <a class="btn" href="{{ url_for('predict') }}">🔙 Back to Predict</a>
+    </div>
+</body>
+</html>

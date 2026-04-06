@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Online Payments Fraud Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+        }
+
+        .login-container {
+            width: 380px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            text-align: center;
+            animation: fadeIn 1.2s ease;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            font-size: 1.9em;
+            color: #ffdd57;
+        }
+
+        p {
+            font-size: 0.95em;
+            color: #eee;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 1em;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.3);
+            border-color: #ffdd57;
+        }
+
+        input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        button {
+            width: 95%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #ffdd57;
+            color: #1e3c72;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ffd633;
+        }
+
+        .link {
+            display: block;
+            margin-top: 15px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+            color: #ffdd57;
+        }
+
+        .error {
+            margin-top: 10px;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>🔐 User Login</h2>
+        <p>Access the Online Payments Fraud Detection System</p>
+
+        <form action="{{ url_for('login') }}" method="post">
+            <input type="text" name="username" placeholder="Enter Username" required><br>
+            <input type="password" name="password" placeholder="Enter Password" required><br>
+            <button type="submit">Login</button>
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <a class="link" href="{{ url_for('register') }}">Don't have an account? Register</a>
+        <a class="link" href="{{ url_for('welcome') }}">← Back to Home</a>
+    </div>
+</body>
+</html>

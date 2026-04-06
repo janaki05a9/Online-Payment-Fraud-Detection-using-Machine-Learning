@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Online Payment Fraud Detection</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+
+            /* Background image */
+            background: url('/static/image1.jpg') no-repeat center center fixed;
+            background-size: cover;
+
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            z-index: 10;
+        }
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 15px;
+            padding: 8px 15px;
+            border: 1px solid #fff;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        .navbar a:hover {
+            background: #fff;
+            color: #0b74de;
+        }
+
+        /* Main content */
+        .content {
+            max-width: 900px;
+            margin: 100px auto;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.6); /* semi-transparent overlay for readability */
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.8rem;
+            color: #ffdd00;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #ff8c00;
+            margin-top: 20px;
+        }
+
+        ul {
+            margin: 10px 0 0 20px;
+            line-height: 1.6;
+        }
+
+        @media screen and (max-width: 768px) {
+            .content {
+                margin: 50px 20px;
+                padding: 20px;
+            }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+        <h1>Welcome to Online Payment Fraud Detection System</h1>
+        <p>Protect your digital transactions with AI-powered fraud detection and analysis.</p>
+
+        <h2>About Online Payment Fraud Detection</h2>
+        <p>
+            Online Payment Fraud Detection is a machine learning–based system designed to identify 
+            potentially fraudulent financial transactions in real time. 
+            It analyzes transaction data such as amount, type, and balance differences 
+            to predict whether a transaction is genuine or suspicious.
+        </p>
+
+        <h2>Key Features:</h2>
+        <ul>
+            <li>💳 Detect fraudulent transactions with high accuracy.</li>
+            <li>🧠 Machine learning model trained on real-world payment data.</li>
+            <li>📊 Analyze transaction patterns for risk scoring.</li>
+            <li>⚙️ Scalable and fast detection pipeline for online systems.</li>
+            <li>🔒 Helps banks and payment platforms reduce fraud losses.</li>
+        </ul>
+
+        <h2>Why Choose Our System?</h2>
+        <p>
+            With the increasing number of online payments, fraud detection is essential 
+            for financial safety. Our platform empowers businesses and individuals 
+            to ensure transaction integrity, reduce risks, and build trust in digital finance.
+        </p>
+    </div>
+</body>
+</html>

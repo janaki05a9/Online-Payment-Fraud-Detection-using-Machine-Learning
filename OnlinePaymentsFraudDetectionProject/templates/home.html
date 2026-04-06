@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Payments Fraud Detection</title>
+    <style>
+        body { 
+            background-color: #87CEEB; 
+            font-family: Arial; 
+            text-align: center; 
+            margin: 0; 
+            padding: 0; 
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(0,0,0,0.25);
+            backdrop-filter: blur(5px);
+        }
+        .navbar a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 8px;
+            background: rgba(0,123,255,0.7);
+            transition: 0.3s;
+        }
+        .navbar a:hover {
+            background: rgba(0,123,255,1);
+        }
+        .form-container {
+            width: 400px; 
+            margin: 50px auto; 
+            background: #fff; 
+            padding: 20px;
+            border-radius: 15px; 
+            box-shadow: 0 0 10px gray;
+        }
+        input { 
+            width: 90%; 
+            padding: 10px; 
+            margin: 5px 0; 
+            border-radius: 8px; 
+            border: 1px solid gray; 
+        }
+        button { 
+            background: #007BFF; 
+            color: white; 
+            padding: 10px; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer; 
+        }
+        button:hover { background: #0056b3; }
+        .result {
+            margin-top: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        .fraud { color: red; }
+        .safe { color: green; }
+    </style>
+</head>
+<body>
+
+    {% if username %}
+    <div class="navbar">
+        <div>Welcome, <strong>{{ username }}</strong> 👋</div>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <h2>💳 Online Payments Fraud Detection</h2>
+
+    <div class="form-container">
+        <form action="{{ url_for('predict') }}" method="post">
+            <input type="text" name="step" placeholder="Step"><br>
+            <input type="text" name="type" placeholder="Type (1=CASH_IN, 2=CASH_OUT, 3=DEBIT, 4=PAYMENT, 5=TRANSFER)"><br>
+            <input type="text" name="amount" placeholder="Amount"><br>
+            <input type="text" name="oldbalanceOrg" placeholder="Old Balance Orig"><br>
+            <input type="text" name="newbalanceOrig" placeholder="New Balance Orig"><br>
+            <input type="text" name="oldbalanceDest" placeholder="Old Balance Dest"><br>
+            <input type="text" name="newbalanceDest" placeholder="New Balance Dest"><br>
+            <button type="submit">Predict</button>
+            
+        </form>
+
+        <!-- Display prediction result -->
+        {% if prediction %}
+        <div class="result {% if 'Fraud' in prediction %}fraud{% else %}safe{% endif %}">
+            {{ prediction }}
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Payment Fraud Detection</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #007BFF, #00C4CC);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(0,0,0,0.25);
+            backdrop-filter: blur(5px);
+        }
+        .navbar a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.2);
+            transition: 0.3s;
+        }
+        .navbar a:hover {
+            background: rgba(255,255,255,0.35);
+        }
+
+        /* Main Container */
+        .container {
+            margin: 80px auto;
+            width: 75%;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 { font-size: 2.8em; }
+        h2 { color: #ffebcd; margin-top: 40px; }
+        p { font-size: 1.2em; line-height: 1.6; margin: 10px auto; width: 85%; }
+        ul { text-align: left; margin: 20px auto; width: 70%; font-size: 1.1em; color: #e8e8e8; line-height: 1.6; }
+        ul li { margin-bottom: 10px; }
+
+        /* Buttons */
+        .btn-group { margin-top: 30px; }
+        .btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 25px;
+            background-color: #fff;
+            color: #007BFF;
+            border-radius: 8px;
+            font-size: 1.1em;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background-color: #007BFF;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 0.9em;
+            color: #ddd;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        {% if username %}
+            <div>Welcome, <strong>{{ username }}</strong> 👋</div>
+            <div>
+                <a href="{{ url_for('index') }}">🏠 Home</a>
+                <a href="{{ url_for('home') }}">🔍 Predict</a>
+                <a href="{{ url_for('contact') }}">📞 Contact</a>
+                <a href="{{ url_for('logout') }}">🚪 Logout</a>
+            </div>
+        {% else %}
+            <div><strong>Online Payment Fraud Detection</strong></div>
+            <div>
+                <a href="{{ url_for('login') }}">🔐 Login</a>
+                <a href="{{ url_for('register') }}">📝 Register</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Main Section -->
+    <div class="container">
+        <h1>💳 Online Payment Fraud Detection</h1>
+
+        <p>
+            This system uses advanced <strong>machine learning algorithms</strong> to detect potentially fraudulent online transactions.
+            It evaluates transaction data like amount, account balance, and transaction type to determine the likelihood of fraud.
+        </p>
+
+        <h2>🚨 Why Fraud Detection Matters</h2>
+        <p>
+            Online payment fraud is a growing global concern, causing significant financial losses and eroding customer trust.
+            Our system helps institutions identify suspicious activity and protect users.
+        </p>
+
+        <ul>
+            <li>🛡️ Protect users from unauthorized transactions</li>
+            <li>💳 Build confidence in digital payment platforms</li>
+            <li>📉 Minimize financial losses</li>
+            <li>⚙️ Ensure fast, secure, and reliable transactions</li>
+        </ul>
+
+        <h2>💡 Safety Tips for Online Payments</h2>
+        <ul>
+            <li>✅ Never share your OTP, PIN, or CVV</li>
+            <li>✅ Use strong passwords and enable 2FA</li>
+            <li>✅ Check the website URL before paying</li>
+            <li>✅ Keep your apps updated</li>
+            <li>✅ Regularly monitor your bank statements</li>
+            <li>✅ Avoid using public Wi-Fi for payments</li>
+        </ul>
+
+        <div class="btn-group">
+            {% if username %}
+                <a href="{{ url_for('home') }}" class="btn">Start Fraud Detection</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn">Login to Get Started</a>
+                <a href="{{ url_for('register') }}" class="btn">Create an Account</a>
+            {% endif %}
+            <a href="{{ url_for('contact') }}" class="btn">📬 Contact Us</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 SecurePay AI | Designed for Safe Digital Transactions
+    </footer>
+</body>
+</html>

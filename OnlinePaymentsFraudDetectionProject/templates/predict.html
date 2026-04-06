@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <style>
+        body { 
+            background-color: #f8f9fa; 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(0,0,0,0.25);
+            backdrop-filter: blur(5px);
+        }
+        .navbar a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 8px;
+            background: rgba(0,123,255,0.7);
+            transition: 0.3s;
+        }
+        .navbar a:hover {
+            background: rgba(0,123,255,1);
+        }
+        .result-box {
+            margin: 80px auto; 
+            width: 600px; 
+            padding: 30px;
+            background: #ffffff; 
+            border-radius: 15px; 
+            box-shadow: 0px 0px 10px gray;
+        }
+        h1 { color: #333333; }
+        h2 { color: #007BFF; }
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: #007BFF;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn:hover { background: #0056b3; }
+        .fraud { color: red; font-weight: bold; }
+        .not-fraud { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    {% if username %}
+    <div class="navbar">
+        <div>Welcome, <strong>{{ username }}</strong> 👋</div>
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="result-box">
+        <h1>Online Payments Fraud Detection</h1>
+        <h2>
+            The predicted fraud for the online payment is 
+            [
+            {% if prediction == 'is Fraud' %}
+                <span class="fraud">{{ prediction }}</span>
+            {% elif prediction == 'is not Fraud' %}
+                <span class="not-fraud">{{ prediction }}</span>
+            {% else %}
+                {{ prediction }}
+            {% endif %}
+            ]
+        </h2>
+        <a class="btn" href="{{ url_for('index') }}">🔙 Back to Home</a>
+    </div>
+
+</body>
+</html>
